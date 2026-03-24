@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MemOS — Virtual Memory Simulator</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/concepts.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-dot"></div>
+      MemOS
+    </a>
+    <div class="nav-links">
+      <a href="pages/features.html">Features</a>
+      <a href="pages/concepts.html">Concepts</a>
+      <a href="pages/simulator.html">Simulator</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <i class="fas fa-circle" style="font-size:6px"></i>
+        Interactive OS Simulator
+      </div>
+      <h1 class="hero-title">
+        Virtual Memory<br>
+        <span class="accent">Demystified</span>
+      </h1>
+      <p class="hero-desc">
+        Step through LRU and Optimal page replacement algorithms frame by frame.
+        Watch memory fill, pages fault, and metrics update in real time.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/simulator.html" class="btn-primary">
+          <i class="fas fa-play"></i>
+          Launch Simulator
+        </a>
+        <a href="pages/concepts.html" class="btn-ghost">
+          <i class="fas fa-book-open"></i>
+          Learn Concepts
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-value">2</div>
+          <div class="stat-label">Algorithms</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Configurations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">0ms</div>
+          <div class="stat-label">Latency</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="memory-grid-anim" id="heroGrid"></div>
+    </div>
+  </section>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/toast.js"></script>
+  <script src="../js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MemOS — Features</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="stylesheet" href="../css/features.css">
+  <link rel="stylesheet" href="../css/concepts.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .page-hero {
+      text-align: center;
+      padding: 80px 48px 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .page-hero h1 { font-size: 3rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .page-hero p  { color: var(--text-muted); font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="nav">
+    <a href="./index.html" class="nav-logo">
+      <div class="nav-logo-dot"></div>
+      MemOS
+    </a>
+    <div class="nav-links">
+      <a href="features.html" class="active">Features</a>
+      <a href="concepts.html">Concepts</a>
+      <a href="simulator.html">Simulator</a>
+    </div>
+  </nav>
+
+  <!-- ── Page Hero ── -->
+  <div class="page-hero">
+    <div class="section-tag">Capabilities</div>
+    <h1>Built to teach, built to explore</h1>
+    <p>Everything you need to master virtual memory management</p>
+  </div>
+
+  <!-- ── Features Grid ── -->
+  <section class="features">
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--cyan-glow); color:var(--cyan)">
+          <i class="fas fa-film"></i>
+        </div>
+        <h3>Step-by-Step Playback</h3>
+        <p>Go forward and backward through each page access. Watch frames change state — faults
+        flash red, hits flash green — so you can trace every decision the algorithm makes.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--green-glow); color:var(--green)">
+          <i class="fas fa-code-branch"></i>
+        </div>
+        <h3>Algorithm Comparison</h3>
+        <p>Side-by-side metrics for LRU and Optimal are pre-computed on your reference string
+        the moment you load the simulator. Instantly see which algorithm performs better.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(167,139,250,0.1); color:var(--purple)">
+          <i class="fas fa-sliders-h"></i>
+        </div>
+        <h3>Full Configuration</h3>
+        <p>Adjust total memory (16–256 KB), page size (2–16 KB), and process size with live
+        sliders. Enter any custom reference string to simulate your own workloads.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--amber-glow); color:var(--amber)">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <h3>Live Metrics</h3>
+        <p>Fault count, hit ratio, and internal fragmentation update with every step.
+        Visual bar charts show proportional hit/fault breakdown at a glance.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--red-glow); color:var(--red)">
+          <i class="fas fa-table"></i>
+        </div>
+        <h3>Page Table View</h3>
+        <p>Inspect the full page table including frame assignments, last-access step numbers,
+        and predicted next-use steps (used by the Optimal algorithm).</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--cyan-glow); color:var(--cyan)">
+          <i class="fas fa-book"></i>
+        </div>
+        <h3>Algorithm Explainer</h3>
+        <p>Pop open a detailed explanation of the active algorithm. Current memory state and
+        the LRU/Optimal candidate are embedded for full contextual clarity.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--green-glow); color:var(--green)">
+          <i class="fas fa-tachometer-alt"></i>
+        </div>
+        <h3>Variable Auto-Run Speed</h3>
+        <p>Auto-run at 5 speed levels (1×–5×). Adjust on the fly — even while the simulation
+        is running — to move quickly through large reference strings.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(167,139,250,0.1); color:var(--purple)">
+          <i class="fas fa-history"></i>
+        </div>
+        <h3>Event Log</h3>
+        <p>Every page access is logged with its step number, type (hit or fault), and which
+        page was evicted. The log updates live and scrolls as new events arrive.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--amber-glow); color:var(--amber)">
+          <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h3>LRU Candidate Indicator</h3>
+        <p>An amber dot marks the current LRU candidate frame so you always know which page
+        would be evicted next — before the next step even occurs.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <h2>Ready to simulate?</h2>
+    <p>Hands-on is faster than reading. Open the simulator and see it live.</p>
+    <a href="simulator.html" class="btn-primary" style="font-size:1rem; padding:16px 36px">
+      <i class="fas fa-microchip"></i>
+      Open Simulator
+    </a>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="footer-left">MemOS — Virtual Memory Simulator</div>
+    <div class="footer-right">
+      <a href="./index.html"    style="color:var(--text-dim); text-decoration:none; margin-right:16px">Home</a>
+      <a href="concepts.html" style="color:var(--text-dim); text-decoration:none">Concepts</a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MemOS — Simulator</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+  <link rel="stylesheet" href="../css/config.css">
+  <link rel="stylesheet" href="../css/frames.css">
+  <link rel="stylesheet" href="../css/stats.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="sim-page">
+
+  <!-- ── Header ── -->
+  <header class="sim-header">
+    <div class="sim-title">
+      <a href="./index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Home
+      </a>
+      <div class="sim-title-text">
+        MemOS / <span>Simulator</span>
+      </div>
+    </div>
+
+    <div class="algo-tabs">
+      <button class="algo-tab active" id="lruBtn" onclick="switchAlgo('lru')">LRU</button>
+      <button class="algo-tab"        id="optBtn"  onclick="switchAlgo('optimal')">Optimal</button>
+    </div>
+
+    <div class="sim-header-right">
+      <span id="currentEventBadge"></span>
+    </div>
+  </header>
+
+  <!-- ── Three-column body ── -->
+  <div class="sim-body">
+
+    <!-- ┌────────────────────────────────────────────┐ -->
+    <!-- │  LEFT PANEL — Configuration                │ -->
+    <!-- └────────────────────────────────────────────┘ -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Configuration</span>
+      </div>
+      <div class="panel-body">
+
+        <div class="ctrl-section">
+          <div class="ctrl-label">
+            Total Memory
+            <span class="value" id="memorySizeValue">64 KB</span>
+          </div>
+          <input type="range" id="memorySize" min="16" max="256" step="8" value="64">
+        </div>
+
+        <div class="ctrl-section">
+          <div class="ctrl-label">
+            Page Size
+            <span class="value" id="pageSizeValue">4 KB</span>
+          </div>
+          <input type="range" id="pageSize" min="2" max="16" step="2" value="4">
+        </div>
+
+        <div class="ctrl-section">
+          <div class="ctrl-label">
+            Process Size
+            <span class="value" id="processSizeValue">18 KB</span>
+          </div>
+          <input type="range" id="processSize" min="4" max="64" step="2" value="18">
+        </div>
+
+        <div class="ctrl-section">
+          <div class="ctrl-label">Reference String</div>
+          <div class="ref-input-wrapper">
+            <input type="text" id="refString" value="1,2,3,4,1,2,5,1,2,3,4,5"
+                   placeholder="e.g. 1,2,3,4,1,2">
+          </div>
+          <p class="hint">Comma-separated page numbers</p>
+        </div>
+
+        <div class="ctrl-section">
+          <div class="ctrl-label">Memory Layout</div>
+          <div class="info-pill" id="pageCalculation">–</div>
+        </div>
+
+        <div class="ctrl-section">
+          <div class="ctrl-label">Fragmentation</div>
+          <div class="info-pill" id="fragmentationInfo">–</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ┌────────────────────────────────────────────┐ -->
+    <!-- │  CENTER — Frames + Page Table              │ -->
+    <!-- └────────────────────────────────────────────┘ -->
+    <div class="main-panel">
+
+      <!-- Reference sequence track -->
+      <div class="sequence-section">
+        <div class="seq-label">
+          Reference String — step <span id="seqStepLabel">0/0</span>
+        </div>
+        <div class="sequence-track" id="sequence"></div>
+      </div>
+
+      <!-- Frames -->
+      <div class="frames-section">
+
+        <div class="frames-title">
+          <span class="frames-title-text">Physical Frames</span>
+          <span class="event-badge fault hidden" id="faultBadge">
+            <i class="fas fa-times-circle"></i> Page Fault
+          </span>
+          <span class="event-badge hit hidden" id="hitBadge">
+            <i class="fas fa-check-circle"></i> Page Hit
+          </span>
+        </div>
+
+        <div class="frames-grid" id="frames"></div>
+
+        <!-- Page table -->
+        <div class="frames-title" style="margin-top:8px">
+          <span class="frames-title-text">Page Table</span>
+        </div>
+        <div class="page-table-wrap">
+          <table class="pt-table">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>Frame</th>
+                <th>Last Used</th>
+                <th>Next Use</th>
+                <th>Memory</th>
+              </tr>
+            </thead>
+            <tbody id="pageTable"></tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- Controls bar -->
+      <div class="controls-bar">
+        <button class="ctrl-btn" id="prevStep" onclick="sim.prevStep()" disabled>
+          <i class="fas fa-step-backward"></i> Prev
+        </button>
+        <button class="ctrl-btn primary" id="nextStep" onclick="sim.nextStep()">
+          Next <i class="fas fa-step-forward"></i>
+        </button>
+        <button class="ctrl-btn" id="autoRun" onclick="sim.toggleAutoRun()">
+          <i class="fas fa-play"></i> Auto
+        </button>
+        <button class="ctrl-btn" id="resetBtn" onclick="sim.resetSimulation()">
+          <i class="fas fa-redo"></i> Reset
+        </button>
+
+        <div class="speed-control">
+          <span class="speed-label">Speed:</span>
+          <button class="speed-btn" onclick="sim.decreaseSpeed()">−</button>
+          <span class="speed-val" id="speedVal">1×</span>
+          <button class="speed-btn" onclick="sim.increaseSpeed()">+</button>
+        </div>
+
+        <button class="ctrl-btn explain" onclick="sim.showExplanation()">
+          <i class="fas fa-info-circle"></i> Explain
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ┌────────────────────────────────────────────┐ -->
+    <!-- │  RIGHT PANEL — Stats + Log                 │ -->
+    <!-- └────────────────────────────────────────────┘ -->
+    <div class="panel right-panel">
+      <div class="panel-header">
+        <span class="panel-title">Statistics</span>
+      </div>
+      <div class="panel-body">
+
+        <!-- Metric cards -->
+        <div class="metrics-grid">
+          <div class="metric-card fault">
+            <div class="m-label">Page Faults</div>
+            <div class="m-value" id="faultCount">0</div>
+          </div>
+          <div class="metric-card hit">
+            <div class="m-label">Hit Ratio</div>
+            <div class="m-value" id="hitRatio">0%</div>
+          </div>
+          <div class="metric-card step">
+            <div class="m-label">Progress</div>
+            <div class="m-value" id="currentStep">0/0</div>
+          </div>
+          <div class="metric-card frag">
+            <div class="m-label">Fragmentation</div>
+            <div class="m-value" id="fragmentation">0 KB</div>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="sim-progress">
+          <div class="progress-label">
+            <span>Simulation Progress</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <!-- Hit / Fault breakdown -->
+        <div class="hit-rate-visual">
+          <div class="hit-rate-row hits">
+            <span class="hit-rate-lbl">Hits</span>
+            <div class="hit-rate-bar-bg">
+              <div class="hit-rate-bar-inner" id="hitsBar"></div>
+            </div>
+            <span class="hit-rate-val" id="hitsVal">0</span>
+          </div>
+          <div class="hit-rate-row faults">
+            <span class="hit-rate-lbl">Faults</span>
+            <div class="hit-rate-bar-bg">
+              <div class="hit-rate-bar-inner" id="faultsBar"></div>
+            </div>
+            <span class="hit-rate-val" id="faultsVal">0</span>
+          </div>
+        </div>
+
+        <!-- Algorithm comparison -->
+        <div class="compare-section">
+          <div class="compare-header">Algorithm Comparison</div>
+          <div class="compare-grid">
+            <div class="compare-row header">
+              <div class="compare-cell">Metric</div>
+              <div class="compare-cell">LRU</div>
+              <div class="compare-cell">Optimal</div>
+            </div>
+            <div class="compare-row">
+              <div class="compare-cell">Faults</div>
+              <div class="compare-cell" id="cmpLruFaults">–</div>
+              <div class="compare-cell" id="cmpOptFaults">–</div>
+            </div>
+            <div class="compare-row">
+              <div class="compare-cell">Hit %</div>
+              <div class="compare-cell" id="cmpLruHit">–</div>
+              <div class="compare-cell" id="cmpOptHit">–</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event log -->
+        <div style="margin-top:20px">
+          <div class="compare-header" style="margin-bottom:8px">Event Log</div>
+          <div class="log-container" id="logContent">
+            <div class="empty-log">No events yet. Press Next to start.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /.sim-body -->
+</div><!-- /.sim-page -->
+
+<!-- ── Algorithm Explanation Modal ── -->
+<div class="modal-overlay" id="explanationModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modalTitle">Algorithm Explanation</h2>
+      <button class="modal-close" onclick="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ── Toast ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── Scripts (order matters) ── -->
+<script src="../js/toast.js"></script>
+<script src="../js/algo-lru.js"></script>
+<script src="../js/algo-optimal.js"></script>
+<script src="../js/simulator.js"></script>
+<script>
+  // Instantiate the simulator once the DOM is ready
+  let sim;
+  document.addEventListener('DOMContentLoaded', () => {
+    sim = new MemorySimulator();
+  });
+
+  // Switch algorithm and rebuild
+  function switchAlgo(algo) {
+    sim.setAlgorithm(algo);
+    document.getElementById('lruBtn').classList.toggle('active', algo === 'lru');
+    document.getElementById('optBtn').classList.toggle('active', algo === 'optimal');
+    sim.resetSimulation();
+  }
+</script>
+
+</body>
+</html>

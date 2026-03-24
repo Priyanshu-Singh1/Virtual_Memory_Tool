@@ -1,0 +1,212 @@
+/* ============================================================
+   stats.css — Right Stats Panel (metrics, charts, log)
+   ============================================================ */
+
+/* ── Metric Cards ── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.metric-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+
+.metric-card .m-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.metric-card .m-value {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.metric-card.fault .m-value { color: var(--red); }
+.metric-card.hit   .m-value { color: var(--green); }
+.metric-card.step  .m-value { color: var(--cyan); }
+.metric-card.frag  .m-value { color: var(--amber); }
+
+/* ── Progress Bar ── */
+.sim-progress {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+}
+
+.progress-bar-bg {
+  height: 6px;
+  background: var(--surface3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+/* ── Hit / Fault Breakdown Bars ── */
+.hit-rate-visual {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.hit-rate-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hit-rate-row:last-child { margin-bottom: 0; }
+
+.hit-rate-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  width: 60px;
+  flex-shrink: 0;
+}
+
+.hit-rate-bar-bg {
+  flex: 1;
+  height: 8px;
+  background: var(--surface3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hit-rate-bar-inner {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+.hit-rate-row.hits   .hit-rate-bar-inner { background: var(--green); }
+.hit-rate-row.faults .hit-rate-bar-inner { background: var(--red); }
+
+.hit-rate-val {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  width: 35px;
+  text-align: right;
+}
+
+/* ── Algorithm Comparison Table ── */
+.compare-section { margin-top: 0; }
+
+.compare-header {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+}
+
+.compare-grid {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-row:last-child { border-bottom: none; }
+.compare-row.header     { background: var(--surface3); color: var(--text-muted); }
+
+.compare-cell {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+
+.compare-cell:last-child { border-right: none; }
+
+.compare-row.header .compare-cell {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.compare-cell.val-good { color: var(--green); }
+.compare-cell.val-bad  { color: var(--red); }
+
+/* ── Event Log ── */
+.log-container {
+  overflow-y: auto;
+  max-height: 220px;
+}
+
+.log-entry {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  animation: logSlide 0.2s ease-out;
+}
+
+.log-entry.fault { border-left: 3px solid var(--red); }
+.log-entry.hit   { border-left: 3px solid var(--green); }
+
+.log-step { color: var(--text-dim); font-size: 0.68rem; }
+
+.log-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.log-dot.fault { background: var(--red); }
+.log-dot.hit   { background: var(--green); }
+
+.log-text  { color: var(--text-muted); flex: 1; }
+.log-page  { color: var(--cyan); }
+
+.empty-log {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+}

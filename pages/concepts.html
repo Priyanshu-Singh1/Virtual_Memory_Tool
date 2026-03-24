@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MemOS — Concepts</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="stylesheet" href="../css/concepts.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .page-hero {
+      text-align: center;
+      padding: 80px 48px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .page-hero h1 { font-size: 3rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .page-hero p  { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 60px; }
+
+    /* Deep-dive accordion cards */
+    .deep-section {
+      padding: 0 48px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .deep-header {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin: 48px 0 16px;
+    }
+
+    .deep-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .deep-toggle {
+      width: 100%;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .deep-toggle:hover { background: var(--surface2); }
+
+    .deep-toggle .icon {
+      color: var(--cyan);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .deep-toggle.open .icon { transform: rotate(45deg); }
+
+    .deep-body {
+      display: none;
+      padding: 0 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.75;
+      border-top: 1px solid var(--border);
+    }
+
+    .deep-body.show { display: block; }
+
+    .deep-body p  { margin-top: 16px; }
+    .deep-body ul { margin: 12px 0 0 20px; }
+    .deep-body li { margin-bottom: 6px; }
+    .deep-body code {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--cyan);
+    }
+
+    .algo-compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+    }
+
+    .algo-compare-table th {
+      padding: 10px 16px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      text-align: left;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .algo-compare-table td {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .algo-compare-table td:first-child { color: var(--cyan); }
+    .algo-compare-table tr:hover td    { background: var(--surface2); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-dot"></div>
+      MemOS
+    </a>
+    <div class="nav-links">
+      <a href="features.html">Features</a>
+      <a href="concepts.html" class="active">Concepts</a>
+      <a href="simulator.html">Simulator</a>
+    </div>
+  </nav>
+
+  <!-- ── Page Hero ── -->
+  <div class="page-hero">
+    <div class="section-tag">Theory</div>
+    <h1>The theory behind the tool</h1>
+    <p>Core virtual memory concepts — from first principles to algorithm trade-offs</p>
+  </div>
+
+  <!-- ── Overview Cards ── -->
+  <section class="concepts">
+    <div class="concepts-inner">
+      <div class="concepts-grid">
+        <div class="concept-card c1">
+          <div class="concept-num">01 — Virtual Memory</div>
+          <h3>Abstraction Layer</h3>
+          <p>Virtual memory decouples the logical address space a process sees from physical RAM.
+          Each process gets a full, contiguous virtual space. The OS translates virtual addresses
+          to physical ones via a page table, loading data from disk only when needed.</p>
+        </div>
+        <div class="concept-card c2">
+          <div class="concept-num">02 — Paging</div>
+          <h3>Fixed-Size Pages</h3>
+          <p>Physical memory is divided into fixed-size <em>frames</em> and logical memory into
+          same-size <em>pages</em>. When a process accesses a page not in RAM, a <strong>page fault</strong>
+          fires. The OS loads it into a free frame — or evicts one — then resumes execution.</p>
+        </div>
+        <div class="concept-card c3">
+          <div class="concept-num">03 — Replacement Algorithms</div>
+          <h3>Which Page Gets Evicted?</h3>
+          <p><strong style="color:var(--cyan)">LRU</strong> evicts the page unused for the
+          longest time — practical, history-based.
+          <strong style="color:var(--purple)">Optimal</strong> evicts the page with the
+          furthest future use — theoretically perfect but requires future knowledge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Deep Dive Accordions ── -->
+  <section class="deep-section">
+
+    <div class="deep-header">Deep Dives</div>
+
+    <!-- Virtual Address Translation -->
+    <div class="deep-card">
+      <button class="deep-toggle" onclick="toggleDeep(this)">
+        Virtual Address Translation
+        <i class="fas fa-plus icon"></i>
+      </button>
+      <div class="deep-body">
+        <p>
+          Every memory access in a process uses a <strong>virtual address</strong>. The CPU
+          splits this address into two parts: a <code>page number</code> (upper bits) and a
+          <code>page offset</code> (lower bits).
+        </p>
+        <p>
+          The <strong>page table</strong> maps each page number to a physical <em>frame number</em>.
+          The final physical address is <code>frame_number × page_size + offset</code>.
+        </p>
+        <p>
+          If the <em>valid bit</em> for the page is 0 (page not in RAM), the hardware raises a
+          <strong>page fault exception</strong>, transferring control to the OS page-fault handler.
+        </p>
+        <ul>
+          <li>Translation overhead is reduced by the <strong>TLB</strong> (Translation Lookaside Buffer) cache.</li>
+          <li>Multi-level page tables reduce memory overhead for sparse address spaces.</li>
+          <li>The OS maintains a <strong>resident set</strong>: the subset of pages currently in physical memory.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Page Faults -->
+    <div class="deep-card">
+      <button class="deep-toggle" onclick="toggleDeep(this)">
+        Page Fault Handling
+        <i class="fas fa-plus icon"></i>
+      </button>
+      <div class="deep-body">
+        <p>
+          When a page fault occurs, the OS must:
+        </p>
+        <ul>
+          <li><strong>Save</strong> the faulting process's register state.</li>
+          <li><strong>Find</strong> the page on disk (in the swap area or file system).</li>
+          <li><strong>Select a victim frame</strong> (using a replacement algorithm if no frame is free).</li>
+          <li>If the victim frame is <em>dirty</em>, write it back to disk first.</li>
+          <li><strong>Load</strong> the requested page into the freed frame.</li>
+          <li>Update the page table and TLB entries.</li>
+          <li><strong>Restart</strong> the faulting instruction.</li>
+        </ul>
+        <p>
+          The cost of a page fault is high — a disk seek can take milliseconds, roughly
+          10,000× slower than a RAM access — so minimising page faults is critical.
+        </p>
+      </div>
+    </div>
+
+    <!-- Internal Fragmentation -->
+    <div class="deep-card">
+      <button class="deep-toggle" onclick="toggleDeep(this)">
+        Internal Fragmentation
+        <i class="fas fa-plus icon"></i>
+      </button>
+      <div class="deep-body">
+        <p>
+          Because pages have a fixed size, the last page of a process often isn't full.
+          The unused portion of that last frame is called <strong>internal fragmentation</strong>.
+        </p>
+        <p>
+          Example: A 18 KB process with 4 KB pages needs ⌈18/4⌉ = 5 pages, using 20 KB.
+          The last page holds only 2 KB of real data — 2 KB is wasted.
+        </p>
+        <p>
+          <strong>Trade-off:</strong> Larger pages reduce overhead (fewer page table entries, fewer
+          TLB misses) but increase internal fragmentation. Smaller pages waste less memory but
+          increase table size and TLB pressure. Typical modern page sizes are 4 KB.
+        </p>
+      </div>
+    </div>
+
+    <!-- LRU Algorithm -->
+    <div class="deep-card">
+      <button class="deep-toggle" onclick="toggleDeep(this)">
+        LRU — Least Recently Used
+        <i class="fas fa-plus icon"></i>
+      </button>
+      <div class="deep-body">
+        <p>
+          LRU evicts the page that was last accessed <em>furthest in the past</em>. It leverages
+          the <strong>principle of temporal locality</strong>: pages used recently are likely to be
+          used again soon.
+        </p>
+        <ul>
+          <li>Ideal LRU requires a timestamp on every access — expensive in hardware.</li>
+          <li>Approximations: <strong>Clock (second-chance)</strong> algorithm, reference bits.</li>
+          <li>LRU has no <em>Bélády's anomaly</em> — adding more frames never increases faults.</li>
+        </ul>
+        <p>In the simulator, the amber dot on a frame card marks the current LRU victim.</p>
+      </div>
+    </div>
+
+    <!-- Optimal Algorithm -->
+    <div class="deep-card">
+      <button class="deep-toggle" onclick="toggleDeep(this)">
+        Optimal — Bélády's Algorithm
+        <i class="fas fa-plus icon"></i>
+      </button>
+      <div class="deep-body">
+        <p>
+          The Optimal algorithm (OPT / MIN) evicts the page whose next reference is
+          <strong>furthest in the future</strong>. It is provably optimal — no other algorithm
+          produces fewer page faults.
+        </p>
+        <ul>
+          <li>Requires knowing the full future reference string → impossible in practice.</li>
+          <li>Used as a <strong>benchmark</strong> to evaluate practical algorithms.</li>
+          <li>If LRU produces 8 faults and Optimal produces 6, the "efficiency gap" is 2 faults.</li>
+        </ul>
+        <p>
+          Interestingly, OPT also has no Bélády's anomaly. FIFO (not implemented here) does suffer
+          from it — more frames can sometimes cause <em>more</em> faults.
+        </p>
+      </div>
+    </div>
+
+    <!-- Side-by-Side -->
+    <div class="deep-header" style="margin-top: 48px">Algorithm Comparison</div>
+    <table class="algo-compare-table">
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>LRU</th>
+          <th>Optimal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Decision basis</td>     <td>Past usage history</td>          <td>Future reference string</td></tr>
+        <tr><td>Implementable?</td>     <td>Yes (approximately)</td>         <td>No (requires oracle)</td></tr>
+        <tr><td>Bélády's anomaly</td>   <td>Immune</td>                      <td>Immune</td></tr>
+        <tr><td>Fault count</td>        <td>Near-optimal in practice</td>    <td>Theoretically minimum</td></tr>
+        <tr><td>Hardware cost</td>      <td>Medium (timestamps / bits)</td>  <td>N/A</td></tr>
+        <tr><td>Primary use</td>        <td>Real OS page replacement</td>    <td>Performance benchmark</td></tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <h2>See it in action</h2>
+    <p>Theory clicks faster when you can step through it yourself.</p>
+    <a href="simulator.html" class="btn-primary" style="font-size:1rem; padding:16px 36px">
+      <i class="fas fa-microchip"></i>
+      Open Simulator
+    </a>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="footer-left">MemOS — Virtual Memory Simulator</div>
+    <div class="footer-right">
+      <a href="./index.html"    style="color:var(--text-dim); text-decoration:none; margin-right:16px">Home</a>
+      <a href="features.html" style="color:var(--text-dim); text-decoration:none">Features</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDeep(btn) {
+      btn.classList.toggle('open');
+      const body = btn.nextElementSibling;
+      body.classList.toggle('show');
+    }
+  </script>
+
+</body>
+</html>
